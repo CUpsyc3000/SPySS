@@ -10,6 +10,9 @@ import numpy as np
 import pandas as pd
 import pingouin as pg
 import seaborn as sns
+import scipy
+import scipy.stats as scipy_stats
+
 import streamlit as st
 from streamlit_ace import st_ace
 import hashlib
@@ -369,7 +372,7 @@ def _render_exam_markdown_editor():
 
 st.set_page_config(page_title="Student Statistics Lab", layout="wide")
 st.title("Student Statistics Lab")
-st.caption("pandas for descriptives • seaborn/matplotlib for plots • Pingouin and Statsmodels for inference")
+st.caption("pandas for descriptives • seaborn/matplotlib for plots • SciPy, Pingouin, and Statsmodels for inference")
 
 # Load data
 DATASETS = {
@@ -413,7 +416,7 @@ if activated_shared_dataset:
     st.session_state["dataset_selection"] = activated_shared_dataset
 
 if "use_shared_dataset" not in st.session_state:
-    st.session_state["use_shared_dataset"] = bool(shared_dataset_names)
+    st.session_state["use_shared_dataset"] = False
 if not shared_dataset_names:
     st.session_state["use_shared_dataset"] = False
 if "dataset_selection" not in st.session_state:
@@ -1533,6 +1536,10 @@ if not analysis.startswith("13."):
             "np": np,
             "pg": pg,
             "sns": sns,
+            "scipy": scipy,
+            "sp": scipy,
+            "scipy_stats": scipy_stats,
+            "stats": scipy_stats,
             "plt": plt,
             "sm": sm,
             "smf": smf,
